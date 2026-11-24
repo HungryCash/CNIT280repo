@@ -227,6 +227,8 @@ class MainWindow:
     def _text_row(self, row: UiRow) -> Tuple[str, ...]:
         p = row.packet
         stamp = time.strftime("%H:%M:%S", time.localtime(p.time)) + f".{int(p.time * 1000) % 1000:03d}"
+        # stamp = time.time() - p.time
+        #TODO possibly live update of the time in seconds??
         return (stamp, p.transport, str(p.src), str(p.dst), f"{p.length} B", p.summary)
 
     def _tag_for(self, hits: List[int]) -> Tuple[str, ...]:

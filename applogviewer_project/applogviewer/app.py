@@ -12,7 +12,7 @@ from . import __version__
 from .collectors import CaptureService, EtwListener, FocusMonitor, SocketPoller
 from .correlator import Correlator
 from .search import SearchEngine
-from .simulator import DemoTraffic
+# from .simulator import DemoTraffic
 from .store import MAX_BYTES, Store
 from .ui import MainWindow, StatusBoard
 
