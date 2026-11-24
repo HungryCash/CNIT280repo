@@ -1,0 +1,3 @@
+psutil>=5.9
+# Optional, Windows only: real-time ETW network events (the socket table is used without it)
+pywintrace>=0.3; sys_platform == "win32"

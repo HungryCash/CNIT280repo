@@ -6,9 +6,20 @@ import pandas as pd
 io = psutil.net_io_counters(pernic=True)
 # all_macs = {iface.values() for iface in io.items()}
 
-print("sniff sent")
-scapy.sniff(filter="icmp and host 66.35.250.251", count=2, timeout=10) #will run indefinitely until packets are found
-print("timeout")
+# s = scapy.sniff(count=2, timeout=10)
+scapy.sniff(prn=lambda x:x.summary(), count=5)
+# if (s): 
+#     s.summary()
+# else:
+#     print("timeout")
+
+process_name = "brave.exe"
+for proc in psutil.process_iter(['pid','name']):
+    if(proc.info['name'] == process_name):
+        #psutil to identify process by name, then return the pid of the specific process
+        pid = proc.info['pid']
+        break
+
 #dictionary to map connection to process
 connection2pid = {}
 
@@ -34,4 +45,4 @@ def get_connections():
     global connection2pid
     
         
-print(io)
+# print(io)
