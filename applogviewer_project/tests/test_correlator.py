@@ -1,3 +1,4 @@
+"""AI Disclosure: Tests written by Claude Sonnet 5.5"""
 import os
 import queue
 import tempfile

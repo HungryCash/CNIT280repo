@@ -1,4 +1,5 @@
 """End-to-end check with real tshark and the real socket table (Linux only; needs capture rights)."""
+"""AI Disclosure: Tests written by Claude Sonnet 5.5"""
 import os
 import queue
 import subprocess

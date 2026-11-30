@@ -191,6 +191,7 @@ class CaptureService(threading.Thread):
 
 
 # ---------------------------------------------------------------------- socket table
+"""AI Disclosure: code written beyond this point is by Claude Sonnet 5.5"""
 def socket_snapshot_events(now: Optional[float] = None) -> List[ConnEvent]:
     """Every inet socket the OS reports, as 'start' events (the socket-table fallback)."""
     now = time.time() if now is None else now

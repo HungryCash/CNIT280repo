@@ -2,6 +2,8 @@
 
 Tables follow the physical data model in the design document. Writes are batched
 and committed by `flush()`; the Correlator calls it on its 500 ms housekeeping tick.
+
+Also handles pruning data to keep storage low.
 """
 from __future__ import annotations
 

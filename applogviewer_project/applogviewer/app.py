@@ -12,7 +12,6 @@ from . import __version__
 from .collectors import CaptureService, EtwListener, FocusMonitor, SocketPoller
 from .correlator import Correlator
 from .search import SearchEngine
-# from .simulator import DemoTraffic
 from .store import MAX_BYTES, Store
 from .ui import MainWindow, StatusBoard
 
@@ -40,7 +39,7 @@ def relaunch_as_admin() -> None:
     params = " ".join(f'"{a}"' for a in sys.argv)
     ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, params, None, 1)
 
-
+"""AI Disclosure: function written by Claude Sonnet 5.5"""
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(prog="applogviewer", description="Live network log for the application you are using.")
     ap.add_argument("--demo", action="store_true", help="use fake applications and traffic (no Wireshark or admin needed)")

@@ -2,6 +2,8 @@
 
 One worker thread reads packets and connection events, so the ConnectionTable
 needs no locks. Finished packets go to the Store, the SearchEngine and the UI.
+
+AI Disclosure: mostly written by Claude Sonnet 5.5
 """
 from __future__ import annotations
 

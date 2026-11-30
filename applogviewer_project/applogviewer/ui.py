@@ -1,4 +1,7 @@
-"""UI: the log window, search bar, Settings dialog, first-run tutorial and global hotkey."""
+"""UI: the log window, search bar, Settings dialog, first-run tutorial and global hotkey.
+
+AI Disclosure: Used Claude Sonnet 5.5 for UI
+"""
 from __future__ import annotations
 
 import queue
