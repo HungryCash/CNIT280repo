@@ -18,6 +18,7 @@ class Rule:
     enabled: bool = True
 
 
+#TODO currently only matches to packet summary, src, dst, and payload size, but can't actually match decoded packet contents
 def packet_text(p: PacketRecord) -> str:
     """Everything a keyword can match: summary, addresses and the payload preview."""
     payload = p.payload_preview.translate(_PRINTABLE).decode("ascii")

@@ -20,7 +20,7 @@ class Endpoint(NamedTuple):
             return f"[{self.ip}]:{self.port}" if self.port else self.ip
         return f"{self.ip}:{self.port}" if self.port else self.ip
 
-
+#ip parsing
 def normalize_ip(text: str) -> str:
     """Canonical text for an IP so tshark, psutil and ETW agree on the same address."""
     text = (text or "").strip().split("%")[0]

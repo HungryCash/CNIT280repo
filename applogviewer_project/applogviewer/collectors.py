@@ -4,6 +4,8 @@
 * SocketPoller    - watches the OS socket table and reports connections (ConnEvent)
 * EtwListener     - optional, Windows only: real-time ETW network events (ConnEvent)
 * FocusMonitor    - tracks which application window the user is working in
+
+AI Disclosure: almost entirely written by Claude Sonnet 5.5
 """
 from __future__ import annotations
 
@@ -54,7 +56,7 @@ def parse_line(line: str) -> Optional[PacketRecord]:
     else:
         transport, sp, dp = "OTHER", 0, 0
     try:
-        payload = bytes.fromhex((tpay or upay).replace(":", ""))[:PREVIEW_BYTES]
+        payload = bytes.fromhex((tpay or upay).replace(":", ""))[:PREVIEW_BYTES] #payload size
     except ValueError:
         payload = b""
     protocol = proto or transport
@@ -84,6 +86,7 @@ def _no_window() -> int:
     return getattr(subprocess, "CREATE_NO_WINDOW", 0) if IS_WINDOWS else 0
 
 
+#uses tshark to find interfaces
 def list_capture_interfaces(tshark: str) -> List[str]:
     """Interface numbers to capture on: every real interface, or just 'any' where it exists."""
     try:
@@ -128,6 +131,7 @@ class CaptureService(threading.Thread):
             except OSError:
                 pass
 
+    #function to start the tshark process, called by run function at ~152
     def _command(self, tshark: str) -> Optional[List[str]]:
         interfaces = self.interfaces or list_capture_interfaces(tshark)
         if not interfaces:
@@ -246,7 +250,7 @@ class SocketPoller(threading.Thread):
 
 
 # ---------------------------------------------------------------------- ETW (Windows only)
-ETW_KERNEL_NETWORK = "{7DD42A49-5329-4832-8DFD-43D979153A88}"
+ETW_KERNEL_NETWORK = "{7DD42A49-5329-4832-8DFD-43D979153A88}" 
 
 
 class EtwListener(threading.Thread):
